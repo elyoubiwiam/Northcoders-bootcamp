@@ -12,7 +12,7 @@ def generate_horizontal_line():
     return image
 
 def generate_image_dataset(samples_per_class=100):
-    generators = [generate_blank, generate_horizontal_line]
+    generators = [generate_blank, generate_horizontal_line, generate_vertical_line]
     X = []
     y = []
 
@@ -22,3 +22,9 @@ def generate_image_dataset(samples_per_class=100):
             y.append(label)
 
     return np.array(X), np.array(y)
+
+def generate_vertical_line():
+    image = np.zeros((8, 8), dtype=int)
+    column = np.random.randint(0, 8)
+    image[:, column] = 1
+    return image
