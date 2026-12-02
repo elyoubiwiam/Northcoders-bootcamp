@@ -1,5 +1,9 @@
-LABEL_NAMES = {0: "blank", 1: "horizontal line", 2: "vertical line"}
-
+LABEL_NAMES = {
+    0: "blank",
+    1: "horizontal line",
+    2: "vertical line",
+    3: "diagonal line",
+}
 
 def image_to_text(flat_image):
     grid = flat_image.reshape(8, 8)

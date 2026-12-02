@@ -12,7 +12,12 @@ def generate_horizontal_line():
     return image
 
 def generate_image_dataset(samples_per_class=100):
-    generators = [generate_blank, generate_horizontal_line, generate_vertical_line]
+    generators = [
+        generate_blank,
+        generate_horizontal_line,
+        generate_vertical_line,
+        generate_diagonal_line,
+    ]
     X = []
     y = []
 
@@ -28,3 +33,11 @@ def generate_vertical_line():
     column = np.random.randint(0, 8)
     image[:, column] = 1
     return image
+
+def generate_diagonal_line():
+    image = np.eye(8, dtype=int)
+
+    if np.random.rand() < 0.5:
+        image = np.fliplr(image)
+
+    return image.copy()
