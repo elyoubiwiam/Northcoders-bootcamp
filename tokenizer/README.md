@@ -1,1 +1,0 @@
-Northcoders exercise: building a tokeniser in Python.
