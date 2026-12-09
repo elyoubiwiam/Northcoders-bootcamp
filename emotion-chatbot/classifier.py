@@ -24,6 +24,8 @@ class EmotionClassifier:
 
     def classify_emotion(self, text):
         """Return a Prediction, or None if the model knows none of the words."""
+        if not isinstance(text, str):
+            raise TypeError("Text must be a string.")
         text = " ".join(text.split())
         if not text:
             raise ValueError("Text must not be empty.")

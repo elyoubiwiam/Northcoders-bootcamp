@@ -1,6 +1,6 @@
 # Emotion Chatbot
 
-A bootcamp project that uses the Emotion dataset to build a chatbot that responds to how a message feels. This first stage downloads and cleans the data.
+A bootcamp project that uses the Emotion dataset to build a chatbot that responds to how a message feels. It downloads and cleans the data, trains a classifier and wraps it in a chatbot.
 
 ## Setup
 
@@ -82,11 +82,69 @@ print(classifier.classify_emotion("i can't stop smiling today"))
 
 The model struggles with negation. Marking the word after "not" made it less likely to read "i am not happy at all" as joy, but it still doesn't recognise it as sadness. The interface says it is unsure when confidence is below 40%.
 
+## Chatbot
+
+```bash
+python chatbot_interface.py
+```
+
+The first run downloads TinyLlama (about 2 GB), so it takes a while. Type a message, or quote one you want checked:
+
+```text
+You: My friend texted me 'i can't stop smiling today'. How are they feeling?
+```
+
+Type `exit` or `quit` to stop, or add `--debug` to see which text was classified.
+
+How it works:
+
+1. Quoted text is picked out directly. If a message reports what someone said without quotes, TinyLlama tries to extract it.
+2. The classifier predicts the emotion.
+3. TinyLlama writes a short reply. The sentence naming the emotion is added by the code, so it always matches the classifier.
+
+TinyLlama is a small model, so its replies can be odd or inaccurate. Messages that mention self-harm or suicide get a fixed reply with a helpline instead. This is a simple keyword check and will miss some messages, so the chatbot is not suitable for support of any kind.
+
+## Extra features
+
+**Confidence:** every reply that names an emotion shows how confident the classifier is.
+
+**Styles:** choose how the chatbot talks with `--style`. The options are `friendly` (default), `formal`, `enthusiastic` and `concise`.
+
+```bash
+python chatbot_interface.py --style formal
+```
+
+**Files:** classify many messages at once from a `.txt` file (one message per line) or a `.csv` file with a `text` column. This does not load TinyLlama.
+
+```bash
+python chatbot_interface.py --file input.txt
+```
+
+## History: 
+
+Chats are saved with timestamps to `logs/history.log`, which stays on your computer and is not committed to git. Messages caught by the crisis check are not saved. 
+
+## Memory through RAG
+
+On startup the chatbot reads the `.txt` files in `knowledge/`, splits them into overlapping chunks of about 100 words and embeds them with `all-MiniLM-L6-v2`. For each message it finds the three closest chunks and gives them to TinyLlama along with the message and the predicted emotion.
+
+```bash
+python chatbot_interface.py --knowledge knowledge --debug
+```
+
+`--knowledge` takes a single `.txt` file or a folder. `--debug` shows which chunks were retrieved. The included notes are short general guidance written for this project, not professional advice.
+
+## Tests
+
 ## Tests
 
 ```bash
 pytest
 ```
+
+The tests are in `tests/`. Most use small fake models, so they run quickly. Two sets use the real ones and are skipped if they are missing: `test_model.py` needs a trained model in `models/`, and `test_semantic_search.py` needs `sentence-transformers`.
+
+GitHub Actions runs the tests on every push that changes this project. The real model and semantic search tests are skipped there.
 
 ## Running on AWS Lambda
 

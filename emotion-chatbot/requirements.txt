@@ -3,3 +3,7 @@ pandas
 pytest
 scikit-learn
 s3fs>=2023.1.0
+transformers
+accelerate
+torch
+sentence-transformers

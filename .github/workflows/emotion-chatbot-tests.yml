@@ -1,0 +1,21 @@
+name: emotion-chatbot tests
+
+on:
+  push:
+    paths:
+      - "emotion-chatbot/**"
+      - ".github/workflows/emotion-chatbot-tests.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: emotion-chatbot
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install datasets pandas scikit-learn pytest
+      - run: pytest -v
