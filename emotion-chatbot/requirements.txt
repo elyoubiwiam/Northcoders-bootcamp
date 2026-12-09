@@ -1,0 +1,5 @@
+datasets
+pandas
+pytest
+scikit-learn
+s3fs>=2023.1.0
